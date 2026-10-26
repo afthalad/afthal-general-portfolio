@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Cloud, ServerCog, Webhook } from "lucide-react";
 import { BrandIcon, LetterMark } from "@/components/ui/brand-icon";
 import { Section, SectionHeading } from "@/components/ui/section";
@@ -48,6 +49,17 @@ export function Technologies() {
 }
 
 function TechnologyIcon({ item }: { item: Technology }) {
+  if (item.logo) {
+    return (
+      <Image
+        src={item.logo}
+        alt=""
+        width={24}
+        height={24}
+        className="size-6 shrink-0 rounded-md"
+      />
+    );
+  }
   if (item.brand) {
     return <BrandIcon slug={item.brand} colored className="size-6 shrink-0" />;
   }

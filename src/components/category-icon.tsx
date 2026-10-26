@@ -10,7 +10,11 @@ const lucideIcons = {
   crm: UsersRound,
 } satisfies Record<Exclude<ProjectCategory, "wordpress">, unknown>;
 
-/** WordPress has a real brand mark; the other categories use lucide icons. */
+/**
+ * WordPress has an official mark, shown in brand colour. Mobile, web,
+ * automation and CRM are kinds of work rather than brands, so they keep
+ * neutral lucide icons.
+ */
 export function CategoryIcon({
   category,
   className,
@@ -19,7 +23,9 @@ export function CategoryIcon({
   className?: string;
 }) {
   if (category === "wordpress") {
-    return <BrandIcon slug="wordpress" className={cn("size-5", className)} />;
+    return (
+      <BrandIcon slug="wordpress" colored className={cn("size-5", className)} />
+    );
   }
 
   const Icon = lucideIcons[category];

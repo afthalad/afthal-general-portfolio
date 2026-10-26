@@ -4,7 +4,11 @@ import { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, ImageIcon, LayoutGrid } from "lucide-react";
 import { CategoryIcon } from "@/components/category-icon";
-import { BrandIcon, LetterMark } from "@/components/ui/brand-icon";
+import {
+  BrandIcon,
+  LetterMark,
+  type BrandSlug,
+} from "@/components/ui/brand-icon";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Section, SectionHeading } from "@/components/ui/section";
@@ -21,6 +25,12 @@ type Filter = "all" | ProjectCategory;
 const labelFor = Object.fromEntries(
   categories.map((category) => [category.id, category.label]),
 ) as Record<ProjectCategory, string>;
+
+/** Official store marks shown in front of store links. */
+const storeMarks: Record<string, BrandSlug> = {
+  "App Store": "appstore",
+  "Google Play": "googleplay",
+};
 
 export function Projects() {
   const [filter, setFilter] = useState<Filter>("all");
@@ -61,17 +71,20 @@ export function Projects() {
               aria-pressed={active}
               onClick={() => setFilter(tab.id)}
               className={cn(
-                "inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
+                "inline-flex h-10 items-center gap-2 rounded-lg pr-3.5 pl-2 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
                 active
                   ? "bg-accent text-white"
                   : "bg-surface text-foreground hover:bg-accent-soft",
               )}
             >
-              {tab.id === "all" ? (
-                <LayoutGrid aria-hidden className="size-4" />
-              ) : (
-                <CategoryIcon category={tab.id} className="size-4" />
-              )}
+              {/* A white chip keeps the coloured marks legible on the active tab. */}
+              <span className="flex size-6 items-center justify-center rounded-md bg-white text-accent">
+                {tab.id === "all" ? (
+                  <LayoutGrid aria-hidden className="size-4" />
+                ) : (
+                  <CategoryIcon category={tab.id} className="size-4" />
+                )}
+              </span>
               {tab.label}
               <span
                 className={cn(
@@ -177,8 +190,15 @@ function ProjectCard({ project }: { project: Project }) {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:text-accent-strong"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-strong"
               >
+                {storeMarks[link.label] ? (
+                  <BrandIcon
+                    slug={storeMarks[link.label]}
+                    colored
+                    className="size-4"
+                  />
+                ) : null}
                 {link.label}
                 <ArrowUpRight aria-hidden className="size-4" />
               </a>

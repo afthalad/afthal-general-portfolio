@@ -1,4 +1,6 @@
 import {
+  siAppstore,
+  siCredly,
   siDart,
   siDiscord,
   siElementor,
@@ -76,6 +78,12 @@ const marks = {
   linkedin: extraMarks.linkedin,
   openai: extraMarks.openai,
   sora: extraMarks.sora,
+  appstore: fromSimpleIcon(siAppstore),
+  credly: fromSimpleIcon(siCredly),
+  aws: extraMarks.aws,
+  monday: extraMarks.monday,
+  googleplay: extraMarks.googleplay,
+  samcart: extraMarks.samcart,
 } satisfies Record<string, Mark>;
 
 export type BrandSlug = keyof typeof marks;
@@ -95,14 +103,19 @@ export function BrandIcon({
     <svg
       role="img"
       aria-label={mark.title}
-      viewBox="0 0 24 24"
+      viewBox={mark.viewBox ?? "0 0 24 24"}
       className={cn("size-5", className)}
       fill={colored ? `#${mark.hex}` : "currentColor"}
       fillRule={mark.evenOdd ? "evenodd" : undefined}
       clipRule={mark.evenOdd ? "evenodd" : undefined}
     >
-      {mark.paths.map((path) => (
-        <path key={path} d={path} />
+      {mark.paths.map((path, i) => (
+        // Multi-colour logos carry a colour per path.
+        <path
+          key={path}
+          d={path}
+          fill={colored ? mark.fills?.[i] : undefined}
+        />
       ))}
     </svg>
   );

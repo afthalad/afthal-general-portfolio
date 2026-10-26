@@ -402,7 +402,7 @@ export const projects: Project[] = [
     description:
       "Monday.com integrated into automation scenarios so items and updates flow in from other business apps.",
     tools: ["Monday.com", "Make.com", "n8n"],
-    letters: "M",
+    brand: "monday",
     links: [],
   },
 
@@ -497,6 +497,8 @@ export type Technology = {
   label: string;
   /** Official brand mark (see components/ui/brand-icon.tsx). */
   brand?: BrandSlug;
+  /** Official app icon image in /public/brands, for brands with no vector mark. */
+  logo?: string;
   /** Lettermark for services with no published mark. */
   letters?: string;
   /** Generic concepts get a neutral icon. */
@@ -523,7 +525,7 @@ export const technologies: { title: string; items: Technology[] }[] = [
       { label: "Express", brand: "express" },
       { label: "Laravel", brand: "laravel" },
       { label: "MongoDB", brand: "mongodb" },
-      { label: "AWS", letters: "AWS" },
+      { label: "AWS", brand: "aws" },
       { label: "Python", brand: "python" },
     ],
   },
@@ -554,10 +556,10 @@ export const technologies: { title: string; items: Technology[] }[] = [
     items: [
       { label: "HubSpot", brand: "hubspot" },
       { label: "Odoo", brand: "odoo" },
-      { label: "Monday.com", letters: "M" },
-      { label: "SamCart", letters: "SC" },
-      { label: "Smartlead", letters: "SL" },
-      { label: "HeyReach", letters: "HR" },
+      { label: "Monday.com", brand: "monday" },
+      { label: "SamCart", brand: "samcart" },
+      { label: "Smartlead", logo: "/brands/smartlead.png" },
+      { label: "HeyReach", logo: "/brands/heyreach.png" },
     ],
   },
   {

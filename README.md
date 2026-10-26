@@ -4,8 +4,11 @@ Static single-page portfolio built with Next.js (App Router), TypeScript and
 Tailwind CSS v4. It shows projects across five categories — mobile apps, web,
 automation, CRM and WordPress — and the technologies behind them. Flat bento
 layout, orange/white accent,
-Bricolage Grotesque, brand icons from simple-icons (CC0) with lucide icons as
-fallback.
+Bricolage Grotesque. Brands use their official logos in full colour:
+simple-icons (CC0), the Iconify "logos" set (CC0) for AWS, monday.com and
+Google Play, and the icons published on samcart.com, smartlead.ai and
+heyreach.io (in `public/brands/`). Lucide icons cover things that aren't
+brands, such as categories, REST APIs and webhooks.
 
 The page is four blocks, in this order:
 

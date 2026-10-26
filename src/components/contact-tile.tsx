@@ -1,4 +1,4 @@
-import { Download, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { Download, Phone } from "lucide-react";
 import { BrandIcon } from "@/components/ui/brand-icon";
 import { Card } from "@/components/ui/card";
 import { contact, profile } from "@/config/site";
@@ -13,13 +13,25 @@ type ContactLink = {
   download?: boolean;
 };
 
-/** Brand marks, wrapped so they match the icon signature used below. */
+/** Official marks in brand colour, wrapped to match the icon signature used below. */
+function GmailIcon({ className }: { className?: string }) {
+  return <BrandIcon slug="gmail" colored className={className} />;
+}
+
 function LinkedInIcon({ className }: { className?: string }) {
-  return <BrandIcon slug="linkedin" className={className} />;
+  return <BrandIcon slug="linkedin" colored className={className} />;
 }
 
 function GitHubIcon({ className }: { className?: string }) {
-  return <BrandIcon slug="github" className={className} />;
+  return <BrandIcon slug="github" colored className={className} />;
+}
+
+function CredlyIcon({ className }: { className?: string }) {
+  return <BrandIcon slug="credly" colored className={className} />;
+}
+
+function WhatsAppIcon({ className }: { className?: string }) {
+  return <BrandIcon slug="whatsapp" colored className={className} />;
 }
 
 /** Only entries whose value is configured become real links. */
@@ -31,7 +43,7 @@ function buildLinks(): ContactLink[] {
       label: "Email",
       value: contact.email,
       href: `mailto:${contact.email}`,
-      icon: Mail,
+      icon: GmailIcon,
     });
   }
   if (contact.linkedin) {
@@ -57,7 +69,7 @@ function buildLinks(): ContactLink[] {
       label: "Credly",
       value: contact.credly.replace(/^https?:\/\/(www\.)?/, ""),
       href: contact.credly,
-      icon: ShieldCheck,
+      icon: CredlyIcon,
       external: true,
     });
   }
@@ -66,7 +78,7 @@ function buildLinks(): ContactLink[] {
       label: "WhatsApp",
       value: contact.phone || "Message on WhatsApp",
       href: contact.whatsapp,
-      icon: MessageCircle,
+      icon: WhatsAppIcon,
       external: true,
     });
   } else if (contact.phone) {
