@@ -56,7 +56,7 @@ export function ExperienceSection() {
         <Card className="h-fit p-6 sm:p-7">
           <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-muted">
             <GraduationCap aria-hidden className="size-4 text-accent" />
-            EDUCATION & CERTIFICATION
+            EDUCATION & CERTIFICATIONS
           </p>
           <ul className="mt-5 space-y-4">
             {education.map((item) => (
