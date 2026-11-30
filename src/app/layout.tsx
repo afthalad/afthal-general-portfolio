@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/config/site";
-import { getExperienceYears } from "@/lib/figures";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -10,14 +9,13 @@ const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
-// The year count comes from the experience dates, so it stays current on each build.
-const description = `${profile.name} — ${profile.title} in ${profile.location} with ${getExperienceYears()} years of software development experience. Mobile apps, web, WordPress, Make.com and n8n automation, and CRM integrations.`;
+const description = `${profile.name} — ${profile.title} with ${profile.experienceYears} years of software development experience. Mobile apps, web, WordPress, Make.com and n8n automation, and CRM integrations.`;
 
 export const metadata: Metadata = {
   title: `${profile.name} — ${profile.title} | ${profile.subtitle}`,
   description,
   keywords: [
-    "Software Developer UAE",
+    "Software Developer",
     "Mobile App Developer",
     "Web Developer",
     "WordPress Developer",

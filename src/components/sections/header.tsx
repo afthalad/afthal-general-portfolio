@@ -86,7 +86,6 @@ function CvLink() {
   return (
     <a
       href={contact.cvUrl}
-      download
       className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-accent"
     >
       <Download aria-hidden className="size-4" />

@@ -31,12 +31,3 @@ export function formatRange(start: string, end: string) {
   if (!start) return "";
   return `${formatMonth(start)} — ${end ? formatMonth(end) : "Present"}`;
 }
-
-/** Whole years elapsed since a "YYYY-MM" start, rounded down. */
-export function wholeYearsSince(start: string, now = new Date()) {
-  if (!start) return 0;
-  const { year, month } = parse(start);
-  const months =
-    (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month) + 1;
-  return Math.max(0, Math.floor(months / 12));
-}

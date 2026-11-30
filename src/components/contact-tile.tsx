@@ -1,7 +1,7 @@
 import { Download, Phone } from "lucide-react";
 import { BrandIcon } from "@/components/ui/brand-icon";
 import { Card } from "@/components/ui/card";
-import { contact, profile } from "@/config/site";
+import { contact } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 type ContactLink = {
@@ -10,7 +10,6 @@ type ContactLink = {
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   external?: boolean;
-  download?: boolean;
 };
 
 /** Official marks in brand colour, wrapped to match the icon signature used below. */
@@ -95,7 +94,6 @@ function buildLinks(): ContactLink[] {
       value: "Download CV",
       href: contact.cvUrl,
       icon: Download,
-      download: true,
     });
   }
 
@@ -115,8 +113,7 @@ export function ContactTile({ className }: { className?: string }) {
             GET IN TOUCH
           </p>
           <p className="mt-2.5 text-sm leading-relaxed text-muted">
-            {profile.location ? `Based in ${profile.location}. ` : null}Open
-            to roles and projects in mobile apps, web, automation, CRM and
+            Open to roles and projects in mobile apps, web, automation, CRM and
             WordPress.
           </p>
         </div>
@@ -129,7 +126,6 @@ export function ContactTile({ className }: { className?: string }) {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    download={link.download || undefined}
                     target={link.external ? "_blank" : undefined}
                     rel={link.external ? "noopener noreferrer" : undefined}
                     className="flex items-center gap-2.5 rounded-xl bg-background px-3.5 py-2.5 hover:bg-accent-soft"

@@ -1,16 +1,15 @@
 import { GraduationCap } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Section, SectionHeading } from "@/components/ui/section";
-import { education, experience } from "@/config/site";
+import { education, experience, profile } from "@/config/site";
 import { formatRange } from "@/lib/dates";
-import { getExperienceYears } from "@/lib/figures";
 
 export function ExperienceSection() {
   return (
     <Section id="experience" className="pt-4 sm:pt-6">
       <SectionHeading
         eyebrow="EXPERIENCE"
-        title={`${getExperienceYears()} years building software`}
+        title={`${profile.experienceYears} years building software`}
       />
 
       <div className="mt-8 grid gap-4 lg:grid-cols-3">

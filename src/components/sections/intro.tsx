@@ -1,14 +1,11 @@
 import Image from "next/image";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CategoryIcon } from "@/components/category-icon";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { categories, profile } from "@/config/site";
-import { getExperienceYears } from "@/lib/figures";
 
 export function Intro() {
-  const years = getExperienceYears();
-
   return (
     <section id="top" className="pt-4 sm:pt-6">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
@@ -30,12 +27,6 @@ export function Intro() {
               <p className="mt-2.5 text-sm leading-relaxed text-muted">
                 {profile.overview}
               </p>
-              {profile.location ? (
-                <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted">
-                  <MapPin aria-hidden className="size-3.5" />
-                  {profile.location}
-                </p>
-              ) : null}
 
               <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-7">
                 <ButtonLink href="#projects" size="sm">
@@ -63,7 +54,7 @@ export function Intro() {
           {/* Experience tile */}
           <Card className="flex items-center gap-5 lg:col-span-2">
             <p className="text-[2.75rem] font-semibold leading-none tracking-tight text-accent">
-              {years}
+              {profile.experienceYears}
               <span className="ml-1.5 text-base font-medium text-muted">yrs</span>
             </p>
             <p className="text-sm leading-snug text-muted">

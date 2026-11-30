@@ -20,7 +20,7 @@ export const profile = {
   overview:
     "iOS apps in SwiftUI, Android apps in Flutter, websites and WordPress stores, plus the automations and CRM integrations that connect them.",
   photo: "/afthal-ahmadh.png",
-  location: "United Arab Emirates",
+  experienceYears: "4+",
 };
 
 export const contact = {
@@ -30,11 +30,8 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/afthal-ahmadh",
   github: "https://github.com/afthalad",
   credly: "https://www.credly.com/users/afthal-ahmadh",
-  /**
-   * Path or URL to a real CV file. Put the PDF in /public and set this to
-   * "/afthal-ahmadh-cv.pdf". While empty, the CV buttons are disabled.
-   */
-  cvUrl: "/afthal-ahmadh-cv.pdf",
+  cvUrl:
+    "https://drive.google.com/uc?export=download&id=1txwKSisznD2JT6bZGifOdqAQ1O1w1bxm",
 };
 
 export type Experience = {
@@ -47,11 +44,6 @@ export type Experience = {
   points: string[];
 };
 
-/**
- * Software roles, newest first. The earliest start drives the
- * years-of-experience figure. Non-software roles stay off the site (the CV
- * script lists them separately).
- */
 export const experience: Experience[] = [
   {
     role: "Software Developer",
@@ -59,23 +51,23 @@ export const experience: Experience[] = [
     start: "2023-05",
     end: "",
     points: [
-      "Develop robust, user-friendly Flutter applications to meet client requirements.",
+      "Develop user-friendly native and cross-platform applications to meet client requirements.",
       "Build backends with Node.js and Laravel, and custom REST APIs for clients and third-party apps.",
-      "Build Make.com and n8n automations and integrate CRMs such as HubSpot, Odoo and Monday.com.",
-      "Automate web applications with Python, Selenium, Beautiful Soup, Requests and lxml.",
-      "Teach web development as an instructor at IMTS.",
-      "Collaborate with co-developers through GitHub and AWS CodeCommit.",
+      "Build Make.com and n8n automations and integrate HubSpot, Odoo and Monday.com.",
+      "Automate web applications with Python, Selenium, bs4, Requests and lxml.",
+      "Conduct lectures as a web development instructor at IMTS.",
+      "Collaborate with co-developers using GitHub and AWS CodeCommit.",
     ],
   },
   {
     role: "Web Developer Intern",
     company: "Imara Software Solutions",
     start: "2023-02",
-    end: "2023-04",
+    end: "2023-05",
     points: [
       "Created responsive, visually appealing interfaces with HTML, CSS and JavaScript.",
       "Implemented enterprise application platforms with React, AWS and MongoDB.",
-      "Built scalable backends with Node.js, Express and the Laravel MVC framework.",
+      "Built scalable backends with Node, Express and the Laravel MVC framework.",
       "Implemented and integrated RESTful APIs.",
     ],
   },
@@ -83,28 +75,38 @@ export const experience: Experience[] = [
     role: "Freelance Developer",
     company: "Upwork.com, Freelancer.com",
     start: "2019-07",
-    end: "2022-12",
+    end: "2023-01",
     points: [
       "Built mobile apps and web apps for clients, from requirements to release.",
       "Built responsive, user-friendly websites with WordPress.",
       "Optimised site performance, security and search engine optimisation (SEO).",
       "Troubleshot and resolved technical issues and bugs on WordPress sites.",
-      "Entered and updated data accurately in Excel spreadsheets.",
+    ],
+  },
+  {
+    role: "Production Manager",
+    company: "Reshma Motors (PVT) Ltd",
+    start: "2022-01",
+    end: "2022-06",
+    points: [
+      "Monitored production standards, including safety protocols and quality control.",
+      "Assigned tasks and responsibilities to production team members.",
+      "Managed inventory levels and coordinated with the materials management team.",
     ],
   },
 ];
 
 export type Education = { title: string; detail: string };
 
-/** Qualifications, shown beside the experience timeline. */
 export const education: Education[] = [
+  { title: "Bachelor's degree", detail: "Online, starting 2027" },
   { title: "Diploma in Professional Web Development", detail: "IMTS" },
   {
     title: "Diploma in Computer Applications (DICA)",
     detail: "Refresh Metro Campus, Puttalam",
   },
   { title: "Microsoft Office Specialist (MOS)", detail: "Microsoft" },
-  { title: "Bachelor's degree", detail: "Online, starting 2027" },
+  { title: "Make Academy, 9 badges", detail: "Credly" },
 ];
 
 /** The only kinds of work this portfolio shows, in tab order. */
